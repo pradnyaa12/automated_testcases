@@ -1,0 +1,66 @@
+API Token ≠ API Endpoint
+
+The API token is like your key to unlock the door.The API URL (endpoint) is the address of the door.
+Even if you have a valid token, your program still needs to know where to send the request.
+
+Token: proves you are authorized.
+URL: tells your code which server and which path to talk to.
+
+
+So in short:
+Token = authorization
+API URL = destination/server address
+
+--------------------------------------------------------------------------------------------------------------------------------
+
+-H "Content-Type: application/json"
+-H "Authorization: Bearer $GROQ_API_KEY"
+
+Content-Type tells the server you are sending JSON.
+Authorization passes your Groq API key (stored in $GROQ_API_KEY) to prove you are allowed to access the model.
+
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+
+https://api.groq.com/openai/v1/chat/completions
+
+This is the Groq API URL for OpenAI-compatible chat models.
+The /chat/completions path is where you send your prompt/messages.
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+  
+What Groq LLM Is
+
+Groq provides a Large Language Model (LLM) service that can generate human-like text.
+In my project, I use it to generate Python test cases automatically.
+Essentially, I give it a description of what I want, and it writes the code for me.
+
+--------------------------------------------------------------------------------------------------------------------------------------
+
+
+What the API Token Is and Why I Need It
+To access the Groq API, I need an API token. The token is like a secret key that identifies me as an authorized user.
+Without this token, the API won’t let me send requests. I store this token securely in my .env file as GROQ_API_KEY.
+Every request I send to the Groq endpoint includes this token in the Authorization header, so the API knows it’s coming from me.
+
+--------------------------------------------------------------------------------------------------------------------------------------
+
+What a Prompt Is
+In my project, I send my function code to the API along with a prompt. A prompt is basically an instruction that tells the LLM 
+what I want it to do.
+
+
+--------------------------------------------------------------------------------------------------------------------------------------
+
+
+How the Groq API Response Works
+When I send the request with my prompt and token, Groq responds with a JSON object. Inside this JSON, the generated code is 
+usually in
+
+response.json()['choices'][0]['message']['content']
+
+--------------------------------------------------------------------------------------------------------------------------------------
